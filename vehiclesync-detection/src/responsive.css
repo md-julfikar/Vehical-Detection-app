@@ -1,0 +1,92 @@
+/* Responsive layout styles */
+.sidebar {
+  width: 18rem; /* Increased from 16rem to 18rem */
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100%;
+  z-index: 50;
+  transition: transform 0.3s ease;
+}
+
+.main-content {
+  width: 100%;
+  height: 100vh;
+  transition: margin-left 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Ensure proper spacing on desktop */
+@media (min-width: 1024px) {
+  .main-content {
+    margin-left: 18rem; /* Increased from 16rem to 18rem */
+    width: calc(100% - 18rem); /* Adjusted calculation */
+    max-width: none;
+  }
+  
+  /* Hide mobile theme toggle on desktop */
+  .mobile-theme-toggle {
+    display: none;
+  }
+}
+
+/* Mobile adjustments */
+@media (max-width: 1023px) {
+  .sidebar {
+    transform: translateX(-100%);
+  }
+
+  .sidebar.open {
+    transform: translateX(0);
+  }
+
+  .main-content {
+    margin-left: 0;
+    width: 100%;
+  }
+}
+
+/* Add box-shadow to sidebar on desktop */
+@media (min-width: 1024px) {
+  .sidebar {
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+  }
+}
+
+/* Better video container aspect ratio */
+.aspect-video {
+  aspect-ratio: 16 / 9;
+  max-height: 60vh;
+  margin: 0 auto;
+}
+
+/* Ensure images don't overflow their containers */
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Make main content take full height */
+#root, body, html {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+/* Make sure the footer doesn't overlap content */
+main {
+  padding-bottom: env(safe-area-inset-bottom, 16px);
+}
+
+/* Make sure content doesn't disappear under footer */
+.main-content > main {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.main-content > footer {
+  flex: 0 0 auto;
+}
